@@ -1,0 +1,395 @@
+{
+  "metadata": {
+    "name": "FileSign Signature Database",
+    "version": "1.0.0",
+    "description": "Magic number signature table mapping hex header bytes to canonical file types for digital forensics verification."
+  },
+  "hex_signatures": {
+    "89504E470D0A1A0A": "PNG",
+    "FFD8FFE0": "JPEG",
+    "FFD8FFE1": "JPEG",
+    "FFD8FFE2": "JPEG",
+    "FFD8FFE3": "JPEG",
+    "FFD8FFE8": "JPEG",
+    "FFD8FFDB": "JPEG",
+    "FFD8FFEE": "JPEG",
+    "FFD8FF": "JPEG",
+    "474946383761": "GIF",
+    "474946383961": "GIF",
+    "424D": "BMP",
+    "49492A00": "TIFF",
+    "4D4D002A": "TIFF",
+    "00000100": "ICO",
+    "38425053": "PSD",
+    "255044462D": "PDF",
+    "25504446": "PDF",
+    "504B0304": "ZIP",
+    "504B0506": "ZIP",
+    "504B0708": "ZIP",
+    "526172211A070100": "RAR",
+    "526172211A0700": "RAR",
+    "377ABCAF271C": "7Z",
+    "1F8B08": "GZIP",
+    "425A68": "BZIP2",
+    "FD377A585A00": "XZ",
+    "4D5A": "EXE",
+    "7F454C46": "ELF",
+    "CAFEBABE": "CLASS",
+    "FEEDFACE": "MACHO",
+    "FEEDFACF": "MACHO",
+    "CEFAEDFE": "MACHO",
+    "CFFAEDFE": "MACHO",
+    "0061736D": "WASM",
+    "494433": "MP3",
+    "FFFB": "MP3",
+    "FFF3": "MP3",
+    "FFF2": "MP3",
+    "664C6143": "FLAC",
+    "4F676753": "OGG",
+    "4D546864": "MIDI",
+    "1A45DFA3": "MKV",
+    "464C5601": "FLV",
+    "53514C69746520666F726D6174203300": "SQLITE",
+    "D0CF11E0A1B11AE1": "OLE2",
+    "7B5C72746631": "RTF",
+    "D4C3B2A1": "PCAP",
+    "A1B2C3D4": "PCAP",
+    "0A0D0D0A": "PCAPNG",
+    "3C3F786D6C": "XML",
+    "3C21444F4354595045": "HTML",
+    "3C68746D6C": "HTML",
+    "3C48544D4C": "HTML"
+  },
+  "offset_signatures": [
+    {
+      "offset": 0,
+      "prefix_hex": "52494646",
+      "sub_offset": 8,
+      "sub_hex": "57415645",
+      "file_type": "WAV",
+      "description": "Waveform Audio File Format (RIFF WAVE)"
+    },
+    {
+      "offset": 0,
+      "prefix_hex": "52494646",
+      "sub_offset": 8,
+      "sub_hex": "41564920",
+      "file_type": "AVI",
+      "description": "Audio Video Interleave (RIFF AVI)"
+    },
+    {
+      "offset": 0,
+      "prefix_hex": "52494646",
+      "sub_offset": 8,
+      "sub_hex": "57454250",
+      "file_type": "WEBP",
+      "description": "WebP Image (RIFF WEBP)"
+    },
+    {
+      "offset": 4,
+      "prefix_hex": "6674797071742020",
+      "file_type": "MOV",
+      "description": "Apple QuickTime Movie (ftypqt)"
+    },
+    {
+      "offset": 4,
+      "prefix_hex": "667479704D344120",
+      "file_type": "M4A",
+      "description": "MPEG-4 Audio (ftypM4A)"
+    },
+    {
+      "offset": 4,
+      "prefix_hex": "66747970",
+      "file_type": "MP4",
+      "description": "MPEG-4 Part 14 Video/Container (ftyp)"
+    },
+    {
+      "offset": 257,
+      "prefix_hex": "7573746172",
+      "file_type": "TAR",
+      "description": "POSIX TAR Archive (ustar)"
+    }
+  ],
+  "file_types": {
+    "PNG": {
+      "description": "Portable Network Graphics image",
+      "extensions": ["png"],
+      "category": "Image",
+      "risk": "Low"
+    },
+    "JPEG": {
+      "description": "JPEG / JFIF raster image",
+      "extensions": ["jpg", "jpeg", "jpe", "jfif"],
+      "category": "Image",
+      "risk": "Low"
+    },
+    "GIF": {
+      "description": "Graphics Interchange Format image",
+      "extensions": ["gif"],
+      "category": "Image",
+      "risk": "Low"
+    },
+    "BMP": {
+      "description": "Windows Bitmap image",
+      "extensions": ["bmp", "dib"],
+      "category": "Image",
+      "risk": "Low"
+    },
+    "TIFF": {
+      "description": "Tagged Image File Format",
+      "extensions": ["tif", "tiff"],
+      "category": "Image",
+      "risk": "Low"
+    },
+    "ICO": {
+      "description": "Windows Icon image",
+      "extensions": ["ico"],
+      "category": "Image",
+      "risk": "Low"
+    },
+    "PSD": {
+      "description": "Adobe Photoshop Document",
+      "extensions": ["psd"],
+      "category": "Image",
+      "risk": "Low"
+    },
+    "WEBP": {
+      "description": "Google WebP raster image",
+      "extensions": ["webp"],
+      "category": "Image",
+      "risk": "Low"
+    },
+    "PDF": {
+      "description": "Portable Document Format",
+      "extensions": ["pdf"],
+      "category": "Document",
+      "risk": "Medium"
+    },
+    "ZIP": {
+      "description": "PKZIP compressed archive",
+      "extensions": ["zip"],
+      "category": "Archive",
+      "risk": "High"
+    },
+    "DOCX": {
+      "description": "Microsoft Word Open XML Document",
+      "extensions": ["docx"],
+      "category": "Document",
+      "risk": "Medium"
+    },
+    "XLSX": {
+      "description": "Microsoft Excel Open XML Spreadsheet",
+      "extensions": ["xlsx"],
+      "category": "Document",
+      "risk": "Medium"
+    },
+    "PPTX": {
+      "description": "Microsoft PowerPoint Open XML Presentation",
+      "extensions": ["pptx"],
+      "category": "Document",
+      "risk": "Medium"
+    },
+    "JAR": {
+      "description": "Java Archive package",
+      "extensions": ["jar"],
+      "category": "Executable",
+      "risk": "High"
+    },
+    "APK": {
+      "description": "Android Application Package",
+      "extensions": ["apk"],
+      "category": "Executable",
+      "risk": "High"
+    },
+    "EPUB": {
+      "description": "Electronic Publication eBook",
+      "extensions": ["epub"],
+      "category": "Document",
+      "risk": "Low"
+    },
+    "RAR": {
+      "description": "Roshal Archive compressed file",
+      "extensions": ["rar"],
+      "category": "Archive",
+      "risk": "High"
+    },
+    "7Z": {
+      "description": "7-Zip compressed archive",
+      "extensions": ["7z"],
+      "category": "Archive",
+      "risk": "High"
+    },
+    "GZIP": {
+      "description": "GNU Zip compressed file",
+      "extensions": ["gz", "gzip", "tgz"],
+      "category": "Archive",
+      "risk": "High"
+    },
+    "BZIP2": {
+      "description": "Bzip2 compressed file",
+      "extensions": ["bz2", "bzip2"],
+      "category": "Archive",
+      "risk": "Medium"
+    },
+    "XZ": {
+      "description": "XZ compressed archive",
+      "extensions": ["xz"],
+      "category": "Archive",
+      "risk": "Medium"
+    },
+    "TAR": {
+      "description": "Unix Tape Archive",
+      "extensions": ["tar"],
+      "category": "Archive",
+      "risk": "Medium"
+    },
+    "EXE": {
+      "description": "Windows Portable Executable (PE/MZ)",
+      "extensions": ["exe", "dll", "sys", "scr", "ocx", "com"],
+      "category": "Executable",
+      "risk": "Critical"
+    },
+    "ELF": {
+      "description": "Unix/Linux Executable and Linkable Format",
+      "extensions": ["elf", "so", "out"],
+      "category": "Executable",
+      "risk": "Critical"
+    },
+    "CLASS": {
+      "description": "Compiled Java Class bytecode",
+      "extensions": ["class"],
+      "category": "Executable",
+      "risk": "High"
+    },
+    "MACHO": {
+      "description": "macOS Mach-O Binary executable",
+      "extensions": ["macho", "dylib", "o"],
+      "category": "Executable",
+      "risk": "Critical"
+    },
+    "WASM": {
+      "description": "WebAssembly binary module",
+      "extensions": ["wasm"],
+      "category": "Executable",
+      "risk": "High"
+    },
+    "MP3": {
+      "description": "MPEG Audio Layer III",
+      "extensions": ["mp3"],
+      "category": "Audio",
+      "risk": "Low"
+    },
+    "WAV": {
+      "description": "Waveform Audio File",
+      "extensions": ["wav"],
+      "category": "Audio",
+      "risk": "Low"
+    },
+    "FLAC": {
+      "description": "Free Lossless Audio Codec",
+      "extensions": ["flac"],
+      "category": "Audio",
+      "risk": "Low"
+    },
+    "OGG": {
+      "description": "Ogg Vorbis/Opus multimedia container",
+      "extensions": ["ogg", "oga", "ogv"],
+      "category": "Audio",
+      "risk": "Low"
+    },
+    "M4A": {
+      "description": "MPEG-4 Audio",
+      "extensions": ["m4a"],
+      "category": "Audio",
+      "risk": "Low"
+    },
+    "MIDI": {
+      "description": "Musical Instrument Digital Interface file",
+      "extensions": ["mid", "midi"],
+      "category": "Audio",
+      "risk": "Low"
+    },
+    "MP4": {
+      "description": "MPEG-4 Multimedia Video",
+      "extensions": ["mp4", "m4v", "3gp"],
+      "category": "Video",
+      "risk": "Low"
+    },
+    "MOV": {
+      "description": "Apple QuickTime Movie",
+      "extensions": ["mov"],
+      "category": "Video",
+      "risk": "Low"
+    },
+    "AVI": {
+      "description": "Audio Video Interleave video",
+      "extensions": ["avi"],
+      "category": "Video",
+      "risk": "Low"
+    },
+    "MKV": {
+      "description": "Matroska / WebM multimedia container",
+      "extensions": ["mkv", "webm", "mka"],
+      "category": "Video",
+      "risk": "Low"
+    },
+    "FLV": {
+      "description": "Flash Video container",
+      "extensions": ["flv"],
+      "category": "Video",
+      "risk": "Low"
+    },
+    "SQLITE": {
+      "description": "SQLite 3 database file",
+      "extensions": ["sqlite", "sqlite3", "db"],
+      "category": "Database",
+      "risk": "High"
+    },
+    "OLE2": {
+      "description": "Microsoft Compound Binary (DOC/XLS/PPT/MSI)",
+      "extensions": ["doc", "xls", "ppt", "msg", "msi"],
+      "category": "Document",
+      "risk": "High"
+    },
+    "RTF": {
+      "description": "Rich Text Format document",
+      "extensions": ["rtf"],
+      "category": "Document",
+      "risk": "Medium"
+    },
+    "PCAP": {
+      "description": "Libpcap network packet capture",
+      "extensions": ["pcap", "cap"],
+      "category": "Network",
+      "risk": "High"
+    },
+    "PCAPNG": {
+      "description": "PCAP Next Generation packet capture",
+      "extensions": ["pcapng"],
+      "category": "Network",
+      "risk": "High"
+    },
+    "XML": {
+      "description": "Extensible Markup Language file",
+      "extensions": ["xml", "svg", "xhtml", "plist"],
+      "category": "Text/Markup",
+      "risk": "Low"
+    },
+    "HTML": {
+      "description": "HyperText Markup Language document",
+      "extensions": ["html", "htm"],
+      "category": "Text/Markup",
+      "risk": "Medium"
+    },
+    "TEXT": {
+      "description": "Plain UTF-8 / ASCII text document",
+      "extensions": [
+        "txt", "csv", "tsv", "json", "md", "py", "js", "ts", "css",
+        "log", "ini", "cfg", "conf", "yaml", "yml", "sql", "sh", "bat",
+        "ps1", "xml", "html", "htm", "svg", "rtf"
+      ],
+      "category": "Text",
+      "risk": "Low"
+    }
+  }
+}
